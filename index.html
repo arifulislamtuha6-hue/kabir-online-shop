@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6d28d9">
+<title>Kabir Online Shop | বাচ্চাদের পোশাক</title>
+<style>
+:root{--purple:#6d28d9;--deep:#4c1d95;--pale:#f5f0ff;--ink:#241b35;--muted:#746b80;--line:#e9e2f2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--ink);background:#fbfaff}
+header{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{max-width:1100px;margin:auto;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:14px;background:var(--purple);color:white;display:grid;place-items:center;font-weight:800;font-size:20px}
+.brand strong{display:block;font-size:17px}.brand small{color:var(--muted)}
+.cart-pill{border:0;border-radius:999px;background:var(--pale);color:var(--deep);font-weight:700;padding:10px 14px}
+.hero{background:linear-gradient(120deg,#4c1d95,#7c3aed 65%,#a78bfa);color:white;padding:34px 18px}
+.hero-inner{max-width:1100px;margin:auto}.hero h1{font-size:clamp(25px,5vw,40px);margin:0 0 9px}.hero p{margin:0;opacity:.92;line-height:1.7}
+main{max-width:1100px;margin:24px auto;padding:0 16px 120px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:15px}.section-head h2{margin:0;font-size:22px}.section-head span{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.15s;position:relative}
+.card.selected{border:2px solid var(--purple);box-shadow:0 0 0 3px #6d28d91c}
+.photo{width:100%;aspect-ratio:1.08/1;display:grid;place-items:center;position:relative;cursor:pointer;background:linear-gradient(145deg,#f3e8ff,#e9d5ff);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}.photo .emoji{font-size:68px}
+.photo .check{position:absolute;top:10px;right:10px;width:29px;height:29px;border-radius:50%;background:white;color:var(--purple);display:none;place-items:center;font-weight:900;box-shadow:0 2px 8px #0002}
+.selected .photo .check{display:grid}
+.card-body{padding:11px}.card h3{font-size:15px;margin:0 0 5px;line-height:1.4}.price{font-weight:800;color:var(--deep);font-size:17px}
+.controls{display:none;border-top:1px solid var(--line);margin-top:10px;padding-top:10px}.selected .controls{display:block}
+label{font-size:12px;color:var(--muted);display:block;margin:0 0 5px}
+select,input{width:100%;border:1px solid #ddd3eb;border-radius:9px;padding:9px;background:white;font:inherit;color:var(--ink)}
+.control-row{display:grid;grid-template-columns:1fr 75px;gap:8px;margin-top:8px}
+.hint{color:var(--muted);font-size:13px;margin:14px 0 0}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:6;box-shadow:0 -5px 20px #2d17400c}
+.bottom-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.total small{display:block;color:var(--muted);font-size:12px}.total .charge{font-size:12px;color:var(--muted);display:block}.total strong{font-size:19px}
+.order{border:0;background:#16a34a;color:white;border-radius:12px;padding:13px 18px;font-size:15px;font-weight:800;cursor:pointer}.order:disabled{opacity:.45;cursor:not-allowed}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card-body{padding:14px}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="top">
+ <div class="brand"><div class="logo">K</div><div><strong>Kabir Online Shop</strong><small>বাচ্চাদের পোশাকের বিশ্বস্ত ঠিকানা</small></div></div>
+ <button class="cart-pill" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">🛍️ নির্বাচিত <span id="countTop">0</span></button>
+</div></header>
+<section class="hero"><div class="hero-inner">
+ <h1>পছন্দের পোশাক বেছে নিন ❤️</h1>
+ <p>যে পণ্যটি পছন্দ হবে, তার ছবিতে চাপ দিন। একসঙ্গে একাধিক পণ্য সিলেক্ট করে একবারেই অর্ডার করুন।</p>
+</div></section>
+<main id="products">
+ <div class="section-head"><h2>আমাদের পণ্য</h2><span>ছবিতে চাপ দিয়ে সিলেক্ট করুন</span></div>
+ <div class="grid" id="productGrid"></div>
+ <p class="hint">নোট: এখানে নমুনা পণ্য দেওয়া আছে। নিজের পণ্যের নাম, দাম ও ছবি বসাতে নিচের নির্দেশিকা দেখুন।</p>
+</main>
+<footer>© <span id="year"></span> Kabir Online Shop · সারা বাংলাদেশে ডেলিভারি</footer>
+<div class="bottom"><div class="bottom-inner">
+ <div class="total"><small><span id="countBottom">0</span>টি পণ্য নির্বাচিত</small><span class="charge">ডেলিভারি চার্জ: ৳<span id="delivery">0</span></span><strong>সর্বমোট ৳<span id="total">0</span></strong></div>
+ <button class="order" id="orderBtn" disabled onclick="sendOrder()">WhatsApp-এ অর্ডার করুন</button>
+</div></div>
+<script>
+/* নিজের পণ্য যোগ/পরিবর্তন করতে এই তালিকাটি সম্পাদনা করুন।
+   image: ছবির ফাইলের নাম (যেমন images/frock1.jpg); খালি রাখলে ইমোজি দেখাবে।
+*/
+const products = [
+ {id:1,name:"ছেলেদের শার্ট-প্যান্ট সেট",price:600,emoji:"👕",image:"",sizes:["১-২ বছর","২-৩ বছর","৩-৪ বছর","৪-৫ বছর","৫-৬ বছর"]},
+ {id:2,name:"মেয়েদের সুন্দর ফ্রক",price:450,emoji:"👗",image:"",sizes:["১-২ বছর","২-৩ বছর","৩-৪ বছর","৪-৫ বছর","৫-৬ বছর"]},
+ {id:3,name:"বাচ্চাদের শীতের পোশাক",price:750,emoji:"🧥",image:"",sizes:["৬-১২ মাস","১-২ বছর","২-৩ বছর","৩-৪ বছর","৪-৫ বছর"]},
+ {id:4,name:"বেবি ড্রেস",price:350,emoji:"🍼",image:"",sizes:["০-৬ মাস","৬-১২ মাস","১-২ বছর"]}
+];
+const selected = new Map();
+const money = n => Number(n).toLocaleString("en-US");
+function render(){
+ const grid=document.getElementById("productGrid");
+ grid.innerHTML=products.map(p=>{
+  const s=selected.get(p.id), on=!!s;
+  const photo=p.image?`<img src="${p.image}" alt="${p.name}">`:`<span class="emoji">${p.emoji}</span>`;
+  return `<article class="card ${on?'selected':''}">
+   <div class="photo" role="button" tabindex="0" aria-label="${p.name} সিলেক্ট করুন" onclick="toggle(${p.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggle(${p.id})}">
+    ${photo}<span class="check">✓</span></div>
+   <div class="card-body"><h3>${p.name}</h3><div class="price">৳${money(p.price)}</div>
+    <div class="controls">
+     <div><label for="size-${p.id}">সাইজ নির্বাচন করুন</label><select id="size-${p.id}" onchange="setSize(${p.id},this.value)"><option value="">সাইজ বেছে নিন</option>${p.sizes.map(z=>`<option ${s?.size===z?'selected':''}>${z}</option>`).join("")}</select></div>
+     <div class="control-row"><div><label for="qty-${p.id}">পরিমাণ</label><input id="qty-${p.id}" type="number" min="1" max="20" value="${s?.qty||1}" onchange="setQty(${p.id},this.value)"></div><div style="display:flex;align-items:end"><button style="width:100%;padding:9px;border:1px solid #ddd3eb;border-radius:9px;background:white" onclick="toggle(${p.id})">বাদ দিন</button></div></div>
+    </div></div></article>`;
+ }).join("");
+ updateTotals();
+}
+function toggle(id){if(selected.has(id))selected.delete(id);else selected.set(id,{size:"",qty:1});render()}
+function setSize(id,size){if(selected.has(id)){selected.get(id).size=size;}}
+function setQty(id,qty){if(selected.has(id)){selected.get(id).qty=Math.max(1,Math.min(20,parseInt(qty)||1));updateTotals();}}
+function updateTotals(){
+ let count=0,total=0;
+ for(const [id,s] of selected){const p=products.find(x=>x.id===id);count+=s.qty;total+=p.price*s.qty}
+ document.getElementById("countTop").textContent=selected.size;
+ document.getElementById("countBottom").textContent=count;
+ const delivery=selected.size>0?150:0;
+ document.getElementById("delivery").textContent=money(delivery);
+ document.getElementById("total").textContent=money(total+delivery);
+ document.getElementById("orderBtn").disabled=selected.size===0;
+}
+function sendOrder(){
+ if(!selected.size)return;
+ const lines=[];let total=0;
+ for(const [id,s] of selected){
+  const p=products.find(x=>x.id===id);
+  if(!s.size){alert("অনুগ্রহ করে "+p.name+"-এর সাইজ নির্বাচন করুন।");document.getElementById("size-"+id).focus();return;}
+  const sub=p.price*s.qty;total+=sub;
+  lines.push(`• ${p.name}\n  সাইজ: ${s.size}\n  পরিমাণ: ${s.qty}\n  দাম: ৳${money(sub)}`);
+ }
+ const delivery=150;
+ const grandTotal=total+delivery;
+ const msg=`আসসালামু আলাইকুম, আমি Kabir Online Shop থেকে অর্ডার করতে চাই।\n\n${lines.join("\n\n")}\n\nমোট পণ্যমূল্য: ৳${money(total)}\nডেলিভারি চার্জ: ৳${money(delivery)}\nসর্বমোট: ৳${money(grandTotal)}\n\nআমার নাম:\nমোবাইল নম্বর:\nসম্পূর্ণ ঠিকানা:\n\nদয়া করে অর্ডারটি নিশ্চিত করুন।`;
+ const url="https://wa.me/8801330605922?text="+encodeURIComponent(msg);
+ window.open(url,"_blank");
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+render();
+</script>
+</body></html>
